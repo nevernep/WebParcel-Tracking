@@ -1,0 +1,41 @@
+version: '3.7'
+
+services:
+  db:
+    image: mysql:5.7
+    container_name: mysql_db1
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: webdb
+    ports:
+      - "8840:3306"  # เปลี่ยนพอร์ตภายนอกเป็น 8840
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - weblab820
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: phpmyadmin1
+    environment:
+      PMA_HOST: mysql_db1
+      PMA_PORT: 3306  # ใช้พอร์ตภายในคอนเทนเนอร์ (3306) ตามเดิม
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8841:80"  # เปลี่ยนพอร์ตภายนอกเป็น 8841
+    depends_on:
+      - db
+    networks:
+      - weblab820
+    restart: always
+
+networks:
+  weblab820:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local

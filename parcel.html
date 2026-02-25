@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Parcel</title>
+  <link href="https://cdn.lineicons.com/5.0/lineicons.css" rel="stylesheet">
+  <link rel="stylesheet" href="parcel.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo-container">
+        <img src="img/logo.png" alt="Logo">
+      </div>
+      <ul class="menu">
+        <li><a href="web.html">Tracking</a></li>
+        <li><a href="login.html">Add Parcel</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <div class="container">
+    <div class="form-container register-container">
+      <form id="parcelForm">
+        <h1 id="formTitle">Let's Add Parcel</h1>
+        <input type="text" id="trackingNumber" placeholder="Number Tracking" required>
+        <select id="status">
+          <option value="" disabled selected>Select Status</option>
+          <option value="รับเข้าระบบ">รับเข้าระบบ</option>
+          <option value="ระหว่างขนส่ง">ระหว่างขนส่ง</option>
+          <option value="ออกนำจ่าย">ออกนำจ่าย</option>
+          <option value="นำจ่ายสำเร็จ">นำจ่ายสำเร็จ</option>
+        </select>        
+        <button type="button" id="submitBtn" onclick="addParcel()">Submit</button>
+        <div id="messageContainer" class="message"></div>
+      </form>
+    </div>
+
+    <div class="right-container">
+      <div class="right">
+        <div class="right-panel">
+          <h1 class="title">Let's Add Parcel</h1>
+          <button class="ghost" onclick="window.location.href='admin.html';">
+            Admin Management <i class="lni lni-user-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="parcel.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Tracking</title>
+    <link rel="stylesheet" href="web.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="img/logo.png" alt="Logo">
+            </div>
+            <ul class="menu">
+                <li><a href="web.html">Tracking</a></li>
+                <li><a href="login.html">Add Parcel</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="slideshow-container">
+        <div class="slide slide-1"></div>
+        <div class="slide slide-2"></div>
+        <div class="slide slide-3"></div>
+        <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+        <a class="next" onclick="changeSlide(1)">&#10095;</a>
+    </div>
+
+    <main class="tracking-container">
+        <h1>Tracking Order</h1>
+        <div class="tracking-box">
+            <input type="text" id="trackingNumber" placeholder="Please enter your tracking number">
+            <button onclick="trackParcel()">Track</button>
+        </div>
+        <div id="resultContainer">
+            <p id="result" class="status"></p> 
+            <img id="statusImage" src="" alt="" style="display:none;">
+        </div>
+        
+    </main>
+    <section class="promo-banner">
+        <div class="promo-content">
+          <!-- ย้าย promo-right มาอยู่ด้านซ้าย -->
+          <div class="promo-right">
+            <p>Easy Tracking Shipping with Telegram</p>
+            <div class="qr-container">
+              <img class="qr-code" src="img/qr3.png" alt="QR Code">
+              <div class="telegram-icons">
+                <a href="https://t.me/KikiParcelTrackerBot">
+                  <img src="img/tl.png" alt="Available on Telegram">
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="promo-left">
+            <img class="kiki" src="img/logobg.png" alt="Logo">
+          </div>
+        </div>
+      </section>
+      <div class="bottom-info">        
+        <p>&copy; 2025 Kiki. All Rights Reserved.</p>
+      </div>    
+
+    <script src="web.js"></script>
+</body>
+</html>

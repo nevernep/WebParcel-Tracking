@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Form</title>
+  <link href="https://cdn.lineicons.com/5.0/lineicons.css" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="img/logo.png" alt="Logo">
+            </div>
+            <ul class="menu">
+                <li><a href="web.html">Tracking</a></li>
+                <li><a href="login.html">Add Parcel</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+  <div class="container">
+    <div class="form-container register-container">
+      <form >
+        <h1>Login here.</h1>
+        <div class="input-container"> 
+          <input type="text" id="username" placeholder="Username">
+        </div>
+        <div class="input-container"> 
+          <input type="password" id="password" placeholder="Password">
+        </div>
+        <button type="button" onclick="login()">Login</button>
+        </form>
+        <div id="message"></div>
+    </div>
+
+    <div class="right-container">
+      <div class="right">
+        <div class="right-panel">
+          <h1 class="title">Login to add Parcel</h1>
+          <p>Admin only</p> 
+          <button class="ghost" onclick="window.location.href='web.html';">
+            BACK <i class="lni lni-box-archive-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.6.7/dist/axios.min.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
