@@ -6,7 +6,10 @@ const bodyParser = require('body-parser');
 const app = express();
 const PORT = 4000;
 
-const TELEGRAM_BOT_TOKEN = "7839379059:AAF608jNCvW0n-qOccisS-Z8-2_Klz6PU1o"; //Bot father
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+if (!TELEGRAM_BOT_TOKEN) {
+  throw new Error("Missing required environment variable: TELEGRAM_BOT_TOKEN");
+}
 
 // สร้างบอท Telegram โดยใช้โหมด polling (ดึงข้อมูลแบบต่อเนื่อง)
 const bot = new TelegramBot(TELEGRAM_BOT_TOKEN, { polling: true });// long polling 
